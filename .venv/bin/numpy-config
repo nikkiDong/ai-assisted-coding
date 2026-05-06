@@ -1,0 +1,8 @@
+#!/bin/sh
+'''exec' "/Users/yimeng/Desktop/大四下/MISY 350/ai-assisted-coding-project-enrollment-manager/.venv/bin/python" "$0" "$@"
+' '''
+import sys
+from numpy._configtool import main
+if __name__ == '__main__':
+    sys.argv[0] = sys.argv[0].removesuffix('.exe')
+    sys.exit(main())
