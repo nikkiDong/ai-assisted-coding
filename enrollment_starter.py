@@ -75,7 +75,11 @@ class EnrollmentDB:
     """Thin wrapper around SQLite — every SQL statement lives here."""
 
     def __init__(self, db_path: Path = DB_PATH) -> None:
-        self.connection: sqlite3.Connection = sqlite3.connect(db_path)
+        # check_same_thread=False lets Streamlit reuse one cached
+        # connection across its ScriptRunner threads.
+        self.connection: sqlite3.Connection = sqlite3.connect(
+            db_path, check_same_thread=False
+        )
         self.connection.row_factory = sqlite3.Row
 
     # -- context manager ----------------------------------------------------
