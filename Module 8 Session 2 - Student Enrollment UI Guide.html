@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<!-- saved from url=(0094)https://aliaoc899.github.io/misy350-course-schedule/Enrollment_Manager_AI_Assisted_Coding.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 8 Session 2 - Student Enrollment UI Guide</title>
+  <script src="./Module 8 Session 2 - Student Enrollment UI Guide_files/saved_resource"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./Module 8 Session 2 - Student Enrollment UI Guide_files/css2" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    @media print {
+      @page { margin: 0.6cm; }
+      body { background: white !important; }
+      .no-print { display: none !important; }
+      textarea, input { border: 1px solid #94a3b8 !important; }
+      .shadow-xl { box-shadow: none !important; }
+      .break-avoid { break-inside: avoid; }
+    }
+    textarea { resize: vertical; }
+    .timeline-item {
+      position: relative;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 0.45rem;
+      top: 1.15rem;
+      bottom: -0.5rem;
+      width: 2px;
+      background: #e2e8f0;
+    }
+    .timeline-item:last-child::before {
+      display: none;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: 0;
+      top: 0.9rem;
+      z-index: 1;
+      width: 0.9rem;
+      height: 0.9rem;
+      border-radius: 9999px;
+      border: 2px solid #cbd5e1;
+      background: white;
+    }
+    .timeline-item[data-timer-state="running"] .timeline-dot {
+      border-color: #4f46e5;
+      background: #4f46e5;
+    }
+    .timeline-item[data-timer-state="complete"] .timeline-dot {
+      border-color: #059669;
+      background: #059669;
+    }
+    .timeline-item[data-timer-state="running"] .timer-time {
+      color: #4338ca;
+    }
+    .timeline-item[data-timer-state="complete"] .timer-time {
+      color: #047857;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.m-0{margin:0px}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.grid{display:grid}.h-2{height:0.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-full{height:100%}.min-h-\[14rem\]{min-height:14rem}.min-h-\[16rem\]{min-height:16rem}.min-h-\[9rem\]{min-height:9rem}.w-2{width:0.5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-7xl{max-width:80rem}.max-w-none{max-width:none}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.list-decimal{list-style-type:decimal}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-0 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0px * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0px * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.rounded-r-xl{border-top-right-radius:0.75rem;border-bottom-right-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255 / var(--tw-border-opacity, 1))}.border-indigo-100\/50{border-color:rgb(224 231 255 / 0.5)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/60{border-color:rgb(226 232 240 / 0.6)}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/5{border-color:rgb(255 255 255 / 0.05)}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.bg-\[\#f8fafc\]{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50\/50{background-color:rgb(255 251 235 / 0.5)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/50{background-color:rgb(238 242 255 / 0.5)}.bg-indigo-500{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-purple-400{--tw-bg-opacity:1;background-color:rgb(192 132 252 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-400{--tw-bg-opacity:1;background-color:rgb(251 113 133 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/50{background-color:rgb(248 250 252 / 0.5)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-indigo-950{--tw-gradient-to:rgb(30 27 75 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1e1b4b var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-slate-900{--tw-gradient-to:#0f172a var(--tw-gradient-to-position)}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-8{padding-bottom:2rem}.pl-5{padding-left:1.25rem}.pb-4{padding-bottom:1rem}.pl-6{padding-left:1.5rem}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-indigo-100{--tw-text-opacity:1;color:rgb(224 231 255 / var(--tw-text-opacity, 1))}.text-indigo-200\/80{color:rgb(199 210 254 / 0.8)}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-indigo-300\/80{color:rgb(165 180 252 / 0.8)}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-indigo-950{--tw-text-opacity:1;color:rgb(30 27 75 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-white\/30::placeholder{color:rgb(255 255 255 / 0.3)}.opacity-90{opacity:0.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-indigo-500\/20{--tw-shadow-color:rgb(99 102 241 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-indigo-900\/5{--tw-shadow-color:rgb(49 46 129 / 0.05);--tw-shadow:var(--tw-shadow-colored)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-slate-100{--tw-ring-opacity:1;--tw-ring-color:rgb(241 245 249 / var(--tw-ring-opacity, 1))}.ring-slate-200{--tw-ring-opacity:1;--tw-ring-color:rgb(226 232 240 / var(--tw-ring-opacity, 1))}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-shadow{transition-property:box-shadow;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.marker\:font-semibold *::marker{font-weight:600}.marker\:text-indigo-400 *::marker{color:rgb(129 140 248 )}.marker\:font-semibold::marker{font-weight:600}.marker\:text-indigo-400::marker{color:rgb(129 140 248 )}.selection\:bg-indigo-100 *::selection{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.selection\:text-indigo-900 *::selection{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.selection\:bg-indigo-100::selection{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.selection\:text-indigo-900::selection{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.hover\:bg-indigo-400:hover{--tw-bg-opacity:1;background-color:rgb(129 140 248 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-500:hover{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-indigo-500\/40:hover{--tw-shadow-color:rgb(99 102 241 / 0.4);--tw-shadow:var(--tw-shadow-colored)}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.focus\:border-indigo-400\/50:focus{border-color:rgb(129 140 248 / 0.5)}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:border-rose-500:focus{--tw-border-opacity:1;border-color:rgb(244 63 94 / var(--tw-border-opacity, 1))}.focus\:border-sky-500:focus{--tw-border-opacity:1;border-color:rgb(14 165 233 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:bg-white\/10:focus{background-color:rgb(255 255 255 / 0.1)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-4:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-emerald-500\/10:focus{--tw-ring-color:rgb(16 185 129 / 0.1)}.focus\:ring-indigo-500\/10:focus{--tw-ring-color:rgb(99 102 241 / 0.1)}.focus\:ring-indigo-500\/20:focus{--tw-ring-color:rgb(99 102 241 / 0.2)}.focus\:ring-rose-500\/10:focus{--tw-ring-color:rgb(244 63 94 / 0.1)}.focus\:ring-sky-500\/10:focus{--tw-ring-color:rgb(14 165 233 / 0.1)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-40:disabled{opacity:0.4}.group:focus-within .group-focus-within\:text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:rounded-\[2rem\]{border-radius:2rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-start{align-items:flex-start}.md\:justify-between{justify-content:space-between}.md\:p-10{padding:2.5rem}.md\:p-8{padding:2rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-8{top:2rem}.lg\:grid-cols-\[minmax\(0\2c 1fr\)_18rem\]{grid-template-columns:minmax(0,1fr) 18rem}.lg\:items-start{align-items:flex-start}}</style></head>
+<body class="bg-[#f8fafc] text-slate-800 p-4 md:p-8 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+  <div class="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+  <main class="min-w-0 bg-white sm:rounded-[2rem] shadow-2xl shadow-indigo-900/5 ring-1 ring-slate-100 overflow-hidden">
+    <header class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 md:p-10">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-indigo-300 font-bold mb-1">MISY350 Module 8</p>
+          <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Session 2: Student Enrollment UI Design</h1>
+          <p class="text-base text-indigo-100 mt-2 opacity-90">AI-assisted Streamlit planning and UI layer implementation.</p>
+        </div>
+        <button onclick="saveAsPdf()" class="no-print bg-indigo-500 hover:bg-indigo-400 text-white font-semibold py-2.5 px-5 rounded-xl shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/40 transition-all duration-300 active:scale-95 flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          Save PDF
+        </button>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 mt-8 text-sm">
+        <label class="block group">
+          <span class="text-indigo-200/80 font-medium text-xs uppercase tracking-wider mb-1.5 block group-focus-within:text-indigo-300 transition-colors">Name</span>
+          <input class="w-full rounded-xl p-2.5 text-white placeholder-white/30 bg-white/5 border border-white/10 focus:bg-white/10 focus:border-indigo-400/50 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 transition-all duration-200 backdrop-blur-sm" type="text" data-session-key="student-name" placeholder="Enter your name">
+        </label>
+        <label class="block group">
+          <span class="text-indigo-200/80 font-medium text-xs uppercase tracking-wider mb-1.5 block group-focus-within:text-indigo-300 transition-colors">GitHub Repo Link</span>
+          <input class="w-full rounded-xl p-2.5 text-white placeholder-white/30 bg-white/5 border border-white/10 focus:bg-white/10 focus:border-indigo-400/50 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 transition-all duration-200 backdrop-blur-sm" type="url" placeholder="https://github.com/..." data-session-key="github-repo-link">
+        </label>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-3 mt-6 text-xs">
+        <div class="rounded-xl border border-white/5 bg-white/5 backdrop-blur-sm p-4 shadow-inner">
+          <p class="uppercase tracking-wider text-indigo-300/80 font-bold text-[10px]">Current Date</p>
+          <p class="mt-1 text-white font-medium text-sm" data-current-date="">May 8, 2026</p>
+        </div>
+        <div class="rounded-xl border border-white/5 bg-white/5 backdrop-blur-sm p-4 shadow-inner">
+          <p class="uppercase tracking-wider text-indigo-300/80 font-bold text-[10px]">Last Updated</p>
+          <p class="mt-1 text-white font-medium text-sm" data-last-updated="">May 8, 2026 at 10:10 AM</p>
+        </div>
+        <div class="rounded-xl border border-white/5 bg-white/5 backdrop-blur-sm p-4 shadow-inner">
+          <p class="uppercase tracking-wider text-indigo-300/80 font-bold text-[10px]">PDF Download Time</p>
+          <p class="mt-1 text-white font-medium text-sm" data-pdf-download-time="">Set when PDF is saved</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="p-6 md:p-10 border-b border-slate-100 break-avoid" data-timer-section="" data-timer-id="project-overview" data-default-minutes="5" data-timer-title="Project Overview">
+      <h2 class="text-2xl font-bold mb-3 tracking-tight text-slate-900">Project Overview</h2>
+      <p class="text-base text-slate-600 mb-4 leading-relaxed">
+        In Session 1, you refactored the student enrollment backend. In Session 2, you build on that backend
+        and design a Streamlit UI. You are not starting from a UI starter file; you are starting from the backend
+        code you completed last session.
+      </p>
+      <div class="mt-5 bg-indigo-50/50 border border-indigo-100/50 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center gap-2 mb-2">
+          <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+          <h3 class="font-bold text-indigo-950 text-sm uppercase tracking-wider">End Of Session 2 Upload</h3>
+        </div>
+        <p class="mb-3 text-slate-600 text-sm">Export this guide as a PDF. Commit and push all final backend and UI files.</p>
+        <code class="block bg-slate-900 text-emerald-300 font-mono rounded-xl p-3 text-xs shadow-inner">git add . &amp;&amp; git commit -m "module 8 session 2 ui" &amp;&amp; git push</code>
+      </div>
+    </section>
+
+    <section class="p-6 md:p-10 border-b border-slate-100 break-avoid">
+      <h2 class="text-2xl font-bold mb-4 tracking-tight text-slate-900">What You Do In Session 2</h2>
+      <ol class="list-decimal pl-5 space-y-2.5 text-base text-slate-600 marker:text-indigo-400 marker:font-semibold">
+        <li>Start from the backend code you completed in Session 1.</li>
+        <li>Assume a current/simulated user, such as the seeded student from the backend.</li>
+        <li>Write what the student should be able to do on each page.</li>
+        <li>Use the Streamlit reference below to name UI elements correctly.</li>
+        <li>Develop a comprehensive draft for a prompt that asks AI to build a UI plan.</li>
+        <li>Ask AI to draft the plan and record it in a Markdown file for review.</li>
+        <li>Review the AI-provided plan, then write an optional refinement prompt if changes are needed.</li>
+        <li>Draft a final prompt asking the AI to implement the approved UI.</li>
+        <li>After implementation, review which files and layers changed, especially any non-UI changes.</li>
+        <li>Test the flow: view enrolled classes, enter a valid key, handle an invalid key, go to a class page, and soft-unenroll.</li>
+        <li>Push the finished app to GitHub, publish it with Streamlit, and record the live app link.</li>
+      </ol>
+    </section>
+
+    <section class="p-6 md:p-10 border-b border-slate-100 break-avoid">
+      <h2 class="text-2xl font-bold mb-4 tracking-tight text-slate-900">What You Are Designing In This Phase</h2>
+      <div class="prose prose-slate max-w-none text-slate-600 text-base leading-relaxed space-y-4">
+        <p>
+          Design a student-facing app. The student should see a dashboard of enrolled classes and have a textbox
+          where they can enter an enrollment key. If the key is valid, the app should call the service layer to
+          enroll or re-enroll the student. If the key is invalid, the app should show a clear message.
+        </p>
+        <p>
+          Use a two-page student UI. One page should focus on the student's class dashboard: the classes they are
+          already enrolled in, a way to enter an enrollment key, a way to go to a selected class, and a way to
+          unenroll. The second page should appear after the student enrolls in a class or clicks Go to Class, and
+          should show basic information about that class.
+        </p>
+        <p>
+          Your prompt should explain the app routing, the simulated student role, the role check, and how
+          <code class="bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded-md text-sm font-mono border border-indigo-100">st.session_state</code> will track page navigation, selected class, role, and feedback messages.
+          The app's structure, page layout, and Streamlit elements should be described by you in the prompt.
+        </p>
+        <p>
+          Assume the student is already logged in before they open this app. Your AI prompt should state that
+          assumption clearly, but it should also tell AI not to build login, registration, password handling, or a
+          new authentication system for this session.
+        </p>
+        <div class="bg-amber-50/50 border-l-4 border-amber-400 p-4 rounded-r-xl mt-4">
+          <p class="text-sm text-amber-900 m-0">
+            <strong>Critical Flow:</strong> The soft-unenroll flow is important: when an enrolled user clicks Unenroll, the app should update the
+            record to <code class="bg-amber-100 px-1 rounded">unenrolled</code>, keep the row in the database, store a short message in
+            <code class="bg-amber-100 px-1 rounded">st.session_state</code>, and refresh or return the user to the dashboard.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="p-6 md:p-10 border-b border-slate-100 break-avoid bg-slate-50/50">
+      <h2 class="text-2xl font-bold mb-2 tracking-tight text-slate-900">Streamlit Feature Reference</h2>
+      <p class="text-base text-slate-500 mb-6">
+        Use these names when you describe your UI to AI. Choose the elements that match your design; you do not
+        need to use every item.
+      </p>
+      <div class="grid md:grid-cols-2 gap-4 text-sm">
+        <div class="border border-slate-200/60 rounded-2xl p-5 bg-white shadow-sm hover:shadow-md transition-shadow duration-200">
+          <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-indigo-400"></div> Navigation &amp; Sidebar</h3>
+          <p class="text-slate-500 mb-3 text-xs leading-relaxed">Use for page choice, class selection, or simple app controls.</p>
+          <div class="flex flex-wrap gap-2"><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.sidebar</code><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.sidebar.radio</code><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.sidebar.selectbox</code></div>
+        </div>
+        <div class="border border-slate-200/60 rounded-2xl p-5 bg-white shadow-sm hover:shadow-md transition-shadow duration-200">
+          <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-sky-400"></div> Layout</h3>
+          <p class="text-slate-500 mb-3 text-xs leading-relaxed">Use for organizing the dashboard and selected class page.</p>
+          <div class="flex flex-wrap gap-2"><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.container</code><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.columns</code><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.divider</code><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.expander</code></div>
+        </div>
+        <div class="border border-slate-200/60 rounded-2xl p-5 bg-white shadow-sm hover:shadow-md transition-shadow duration-200">
+          <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-emerald-400"></div> Input</h3>
+          <p class="text-slate-500 mb-3 text-xs leading-relaxed">Use when the student enters an enrollment key or makes a choice.</p>
+          <div class="flex flex-wrap gap-2"><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.text_input</code><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.selectbox</code><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.radio</code><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.checkbox</code></div>
+        </div>
+        <div class="border border-slate-200/60 rounded-2xl p-5 bg-white shadow-sm hover:shadow-md transition-shadow duration-200">
+          <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-rose-400"></div> Actions</h3>
+          <p class="text-slate-500 mb-3 text-xs leading-relaxed">Use for enrollment, going to a class, submitting a form, or soft-unenrolling.</p>
+          <div class="flex flex-wrap gap-2"><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.button</code><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.form</code><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.form_submit_button</code></div>
+        </div>
+        <div class="border border-slate-200/60 rounded-2xl p-5 bg-white shadow-sm hover:shadow-md transition-shadow duration-200">
+          <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-amber-400"></div> Output / Feedback</h3>
+          <p class="text-slate-500 mb-3 text-xs leading-relaxed">Use for page headings, class details, tables, and student-facing messages.</p>
+          <div class="flex flex-wrap gap-2"><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.title</code><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.caption</code><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.metric</code><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.dataframe</code><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.success</code><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.warning</code><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.error</code></div>
+        </div>
+        <div class="border border-slate-200/60 rounded-2xl p-5 bg-white shadow-sm hover:shadow-md transition-shadow duration-200">
+          <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-purple-400"></div> State</h3>
+          <p class="text-slate-500 mb-3 text-xs leading-relaxed">Use for UI flow, current page, selected class, role, and short messages.</p>
+          <div class="flex flex-wrap gap-2"><code class="bg-slate-50 border border-slate-100 text-slate-700 rounded-lg px-2 py-1 font-mono text-xs">st.session_state</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="p-6 md:p-10 break-avoid" data-timer-section="" data-timer-id="ui-workflow" data-default-minutes="20" data-timer-title="Phase 2: UI Design Crafting &amp; Prompt Development">
+      <h2 class="text-2xl font-bold mb-6 tracking-tight text-slate-900">Phase 2: UI Design Crafting &amp; Prompt Development</h2>
+      
+      <!-- Step 1 -->
+      <div class="bg-white border text-base border-slate-200 shadow-sm rounded-2xl p-6 mb-8">
+        <h3 class="font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="bg-indigo-100 text-indigo-700 w-8 h-8 rounded-full flex items-center justify-center text-sm">1</span>
+          Develop the Plan Prompt
+        </h3>
+        <p class="text-slate-600 mb-3 leading-relaxed">
+          Develop a prompt that asks AI to draft a Streamlit UI plan and record the plan in a Markdown file for
+          review. The prompt should explain the app goal, the already-logged-in user assumption, the simulated
+          student role, role checking, routing, <code class="bg-slate-100 px-1 rounded">st.session_state</code>, and the two-page student flow.
+        </p>
+        <p class="text-slate-600 mb-6 leading-relaxed">
+          Give AI the goal and required behavior, but you should describe the design choices. Use Streamlit element
+          names from the reference above to explain your intended structure, layout, and interactions.
+        </p>
+
+        <h4 class="font-bold text-slate-800 mb-4 uppercase text-xs tracking-wider">Required Prompt Structure</h4>
+        <div class="space-y-4 mb-6">
+          <div class="border border-slate-100 rounded-xl p-4 bg-slate-50 flex gap-4 items-start">
+            <span class="shrink-0 bg-white text-indigo-600 shadow-sm border border-slate-200 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">1</span>
+            <div>
+              <p class="font-bold text-slate-900 mb-1">I want you to</p>
+              <p class="text-slate-600 text-sm">Ask AI to draft a Streamlit UI plan and record it in <code>streamlit_ui_plan.md</code>.</p>
+            </div>
+          </div>
+          <div class="border border-slate-100 rounded-xl p-4 bg-slate-50 flex gap-4 items-start">
+            <span class="shrink-0 bg-white text-indigo-600 shadow-sm border border-slate-200 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">2</span>
+            <div>
+              <p class="font-bold text-slate-900 mb-1">App Goal and User Assumptions</p>
+              <p class="text-slate-600 text-sm">State that the user is already logged in as a student, and name the simulated/current student your app should use.</p>
+            </div>
+          </div>
+          <div class="border border-slate-100 rounded-xl p-4 bg-slate-50 flex gap-4 items-start">
+            <span class="shrink-0 bg-white text-indigo-600 shadow-sm border border-slate-200 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">3</span>
+            <div>
+              <p class="font-bold text-slate-900 mb-1">Assumptions: Do</p>
+              <p class="text-slate-600 text-sm">Use the existing seeded or simulated student, check the student role, and store role/page/selected-class information in <code>st.session_state</code>.</p>
+            </div>
+          </div>
+          <div class="border border-slate-100 rounded-xl p-4 bg-slate-50 flex gap-4 items-start">
+            <span class="shrink-0 bg-white text-indigo-600 shadow-sm border border-slate-200 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">4</span>
+            <div>
+              <p class="font-bold text-slate-900 mb-1">Assumptions: Do Not</p>
+              <p class="text-slate-600 text-sm">Do not ask AI to build login, registration, password handling, account creation, or a new authentication system.</p>
+            </div>
+          </div>
+          <div class="border border-slate-100 rounded-xl p-4 bg-slate-50 flex gap-4 items-start">
+            <span class="shrink-0 bg-white text-indigo-600 shadow-sm border border-slate-200 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">5</span>
+            <div>
+              <p class="font-bold text-slate-900 mb-1">Existing Backend Structure</p>
+              <p class="text-slate-600 text-sm mb-2">Name the Session 1 files, classes, functions, or service methods the UI plan should follow.</p>
+              <p class="text-slate-500 text-xs bg-white p-3 rounded-lg border border-slate-100">Make sure your prompt tells AI to follow the multi-layer design you have been building. The UI should call the service layer and make minimal changes to other layers.</p>
+            </div>
+          </div>
+          <div class="border border-slate-100 rounded-xl p-4 bg-slate-50 flex gap-4 items-start">
+            <span class="shrink-0 bg-white text-indigo-600 shadow-sm border border-slate-200 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">6</span>
+            <div>
+              <p class="font-bold text-slate-900 mb-1">Routing and Session State</p>
+              <p class="text-slate-600 text-sm">Explain how pages are handled and which <code>st.session_state</code> values control navigation, selected class, role, and messages.</p>
+            </div>
+          </div>
+          <div class="border border-slate-100 rounded-xl p-4 bg-slate-50 flex gap-4 items-start">
+            <span class="shrink-0 bg-white text-indigo-600 shadow-sm border border-slate-200 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">7</span>
+            <div>
+              <p class="font-bold text-slate-900 mb-1">Page 1: Student Dashboard</p>
+              <p class="text-slate-600 text-sm">Describe your dashboard layout and Streamlit elements for enrolled courses, enrollment key entry, Go to Class, and Unenroll.</p>
+            </div>
+          </div>
+          <div class="border border-slate-100 rounded-xl p-4 bg-slate-50 flex gap-4 items-start">
+            <span class="shrink-0 bg-white text-indigo-600 shadow-sm border border-slate-200 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">8</span>
+            <div>
+              <p class="font-bold text-slate-900 mb-1">Page 2: Selected Class Page</p>
+              <p class="text-slate-600 text-sm">Describe your class page layout and Streamlit elements for the basic class information students should see.</p>
+            </div>
+          </div>
+          <div class="border border-slate-100 rounded-xl p-4 bg-slate-50 flex gap-4 items-start">
+            <span class="shrink-0 bg-white text-indigo-600 shadow-sm border border-slate-200 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">9</span>
+            <div>
+              <p class="font-bold text-slate-900 mb-1">Actions and Feedback</p>
+              <p class="text-slate-600 text-sm">Describe success, warning, and error messages, refresh behavior, enrollment behavior, and soft-unenrollment behavior.</p>
+            </div>
+          </div>
+          <div class="border border-slate-100 rounded-xl p-4 bg-slate-50 flex gap-4 items-start">
+            <span class="shrink-0 bg-white text-indigo-600 shadow-sm border border-slate-200 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">10</span>
+            <div>
+              <p class="font-bold text-slate-900 mb-1">Plan Output</p>
+              <p class="text-slate-600 text-sm mb-3">Ask for a clear Markdown implementation plan that you can review before any code is changed.</p>
+              <div class="rounded-lg border border-indigo-100 bg-indigo-50 p-3 text-indigo-900 text-xs">
+                <strong>Important reminder:</strong> You are not coding in this prompt. Explain your UI vision cleanly. AI will rely on your input.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <label class="block group">
+          <span class="font-bold text-slate-700 text-sm mb-2 block uppercase tracking-wider">Draft 1: Requesting the UI Plan</span>
+          <textarea class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 p-4 text-sm min-h-[16rem] text-slate-800 shadow-sm placeholder:text-slate-400 leading-relaxed" placeholder="Write your full prompt here. Use the required structure above, but fill it in with your own app design decisions." data-session-key="draft-ui-plan-prompt"></textarea>
+        </label>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="bg-white border text-base border-slate-200 shadow-sm rounded-2xl p-6 mb-8" data-timer-section="" data-timer-id="plan-review-refinement" data-default-minutes="3" data-timer-title="Plan Review &amp; Refinement">
+        <h3 class="font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="bg-sky-100 text-sky-700 w-8 h-8 rounded-full flex items-center justify-center text-sm">2</span>
+          Plan Review &amp; Refinement
+        </h3>
+        <p class="text-slate-600 text-base leading-relaxed mb-5">
+          After AI provides the plan draft, pause and review it as a developer. Compare the plan with your intended
+          two-page app, the backend structure from Session 1, the routing and role-check approach, the use of
+          <code class="bg-slate-100 px-1 rounded">st.session_state</code>, and the student actions you want to support.
+        </p>
+
+        <label class="block mb-5 group">
+          <span class="font-bold text-slate-700 text-sm mb-2 block uppercase tracking-wider">Plan Review Notes</span>
+          <textarea class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/10 transition-all duration-200 p-4 text-sm min-h-[9rem] text-slate-800 shadow-sm placeholder:text-slate-400 leading-relaxed" placeholder="What parts of the AI&#39;s plan match your intended app? What should be refined, added, removed, or clarified before implementation?" data-session-key="plan-review-notes"></textarea>
+        </label>
+
+        <label class="block group">
+          <span class="font-bold text-slate-700 text-sm mb-2 block uppercase tracking-wider">Draft 2 Optional: Refining the Plan</span>
+          <textarea class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/10 transition-all duration-200 p-4 text-sm min-h-[9rem] text-slate-800 shadow-sm placeholder:text-slate-400 leading-relaxed" placeholder="Optional: If the plan needs changes, ask AI to update streamlit_ui_plan.md based on your review notes." data-session-key="optional-refinement-prompt"></textarea>
+        </label>
+      </div>
+
+      <!-- Step 3 & 4 Container -->
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Step 3 -->
+        <div class="bg-white border text-base border-slate-200 shadow-sm rounded-2xl p-6" data-timer-section="" data-timer-id="implementation" data-default-minutes="2" data-timer-title="Implementation">
+          <h3 class="font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <span class="bg-emerald-100 text-emerald-700 w-8 h-8 rounded-full flex items-center justify-center text-sm">3</span>
+            Prompt for Implementation
+          </h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-5">
+            Once the plan is ready, write your final prompt that confirms the approved plan and asks AI to implement
+            the UI. The implementation should follow the plan, use the Session 1 backend structure, and keep your
+            routing consistent.
+          </p>
+          <label class="block group h-full">
+            <span class="font-bold text-slate-700 text-sm mb-2 block uppercase tracking-wider">Draft 3: Request Implementation</span>
+            <textarea class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 transition-all duration-200 p-4 text-sm min-h-[14rem] text-slate-800 shadow-sm placeholder:text-slate-400 leading-relaxed" placeholder="Confirm that the plan is approved, then ask AI to implement the approved UI using the project structure from your plan." data-session-key="implementation-prompt"></textarea>
+          </label>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="bg-white border text-base border-slate-200 shadow-sm rounded-2xl p-6">
+          <h3 class="font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <span class="bg-rose-100 text-rose-700 w-8 h-8 rounded-full flex items-center justify-center text-sm">4</span>
+            Implementation Impact Check
+          </h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-5">
+            After AI implements the UI, check the files it changed. Identify which layer each changed file or class
+            belongs to. If any layer other than the UI layer changed, study why it happened.
+          </p>
+          <label class="block group h-full">
+            <span class="font-bold text-slate-700 text-sm mb-2 block uppercase tracking-wider">Layer Impact Notes</span>
+            <textarea class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-rose-500 focus:outline-none focus:ring-4 focus:ring-rose-500/10 transition-all duration-200 p-4 text-sm min-h-[14rem] text-slate-800 shadow-sm placeholder:text-slate-400 leading-relaxed" placeholder="List the changed files/classes and identify their layers. If non-UI layers changed, explain why you think that happened." data-session-key="layer-impact-notes"></textarea>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="p-6 md:p-10 border-t border-slate-100 break-avoid bg-slate-50/50" data-timer-section="" data-timer-id="publish-app" data-default-minutes="3" data-timer-title="Publish The App">
+      <h2 class="text-2xl font-bold mb-3 tracking-tight text-slate-900">Publish The App</h2>
+      <p class="text-base text-slate-600 mb-5 leading-relaxed">
+        After implementation and local testing, push the finished app to GitHub. Then connect the repository to
+        Streamlit Community Cloud, publish the app, open the live app to confirm it runs, and paste the published
+        app link below.
+      </p>
+      
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm mb-6 flex flex-col md:flex-row items-center gap-4">
+        <div class="p-3 bg-indigo-50 text-indigo-600 rounded-full shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg>
+        </div>
+        <div class="flex-grow w-full">
+          <p class="font-bold text-slate-900 mb-1 text-sm uppercase tracking-wider">GitHub and Streamlit checkpoint</p>
+          <code class="block bg-slate-900 text-emerald-300 font-mono rounded-lg p-3 text-xs w-full overflow-x-auto shadow-inner">git add . &amp;&amp; git commit -m "publish session 2 streamlit app" &amp;&amp; git push</code>
+        </div>
+      </div>
+
+      <label class="block group">
+        <span class="font-bold text-slate-700 text-sm mb-2 block uppercase tracking-wider">Published Streamlit App Link</span>
+        <input class="w-full rounded-xl p-3.5 text-base border border-slate-200 bg-white focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 shadow-sm transition-all duration-200 placeholder:text-slate-400" type="url" placeholder="https://your-app-name.streamlit.app" data-session-key="published-streamlit-link">
+      </label>
+    </section>
+  </main>
+
+  <aside class="no-print lg:sticky lg:top-8">
+    <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-indigo-900/5">
+      <div class="mb-4 flex items-start justify-between gap-3">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-indigo-500">Session Timeline</p>
+          <p class="mt-1 text-sm font-bold text-slate-900" data-timeline-status="">Project Overview running</p>
+        </div>
+        <button type="button" class="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-40" data-start-session="" disabled="">Running</button>
+      </div>
+      <div class="space-y-0" data-session-timeline-list=""><article class="timeline-item pb-4 pl-6" data-timer-state="running">
+          <span class="timeline-dot"></span>
+          <div class="rounded-xl border border-indigo-200 bg-indigo-50 p-3 shadow-sm transition-colors">
+            <div class="flex items-start justify-between gap-3">
+              <p class="text-sm font-bold leading-snug text-slate-900" data-timer-section-title="">Project Overview</p>
+              <output class="timer-time shrink-0 rounded-lg bg-white px-2 py-1 text-right font-mono text-sm font-bold text-slate-900 ring-1 ring-slate-200" data-timer-time="" aria-live="polite">04:50</output>
+            </div>
+            <div class="mt-2 flex items-center justify-between gap-3 text-xs font-semibold">
+              <span class="text-slate-400" data-timer-length="">5 minutes</span>
+              <span class="text-slate-500" data-timer-status="">Timer</span>
+            </div>
+          </div>
+        </article><article class="timeline-item pb-4 pl-6" data-timer-state="waiting">
+          <span class="timeline-dot"></span>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 shadow-sm transition-colors">
+            <div class="flex items-start justify-between gap-3">
+              <p class="text-sm font-bold leading-snug text-slate-900" data-timer-section-title="">Phase 2: UI Design Crafting &amp; Prompt Development</p>
+              <output class="timer-time shrink-0 rounded-lg bg-white px-2 py-1 text-right font-mono text-sm font-bold text-slate-900 ring-1 ring-slate-200" data-timer-time="" aria-live="polite">20:00</output>
+            </div>
+            <div class="mt-2 flex items-center justify-between gap-3 text-xs font-semibold">
+              <span class="text-slate-400" data-timer-length="">20 minutes</span>
+              <span class="text-slate-500" data-timer-status="">Not started</span>
+            </div>
+          </div>
+        </article><article class="timeline-item pb-4 pl-6" data-timer-state="waiting">
+          <span class="timeline-dot"></span>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 shadow-sm transition-colors">
+            <div class="flex items-start justify-between gap-3">
+              <p class="text-sm font-bold leading-snug text-slate-900" data-timer-section-title="">Plan Review &amp; Refinement</p>
+              <output class="timer-time shrink-0 rounded-lg bg-white px-2 py-1 text-right font-mono text-sm font-bold text-slate-900 ring-1 ring-slate-200" data-timer-time="" aria-live="polite">03:00</output>
+            </div>
+            <div class="mt-2 flex items-center justify-between gap-3 text-xs font-semibold">
+              <span class="text-slate-400" data-timer-length="">3 minutes</span>
+              <span class="text-slate-500" data-timer-status="">Not started</span>
+            </div>
+          </div>
+        </article><article class="timeline-item pb-4 pl-6" data-timer-state="waiting">
+          <span class="timeline-dot"></span>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 shadow-sm transition-colors">
+            <div class="flex items-start justify-between gap-3">
+              <p class="text-sm font-bold leading-snug text-slate-900" data-timer-section-title="">Implementation</p>
+              <output class="timer-time shrink-0 rounded-lg bg-white px-2 py-1 text-right font-mono text-sm font-bold text-slate-900 ring-1 ring-slate-200" data-timer-time="" aria-live="polite">02:00</output>
+            </div>
+            <div class="mt-2 flex items-center justify-between gap-3 text-xs font-semibold">
+              <span class="text-slate-400" data-timer-length="">2 minutes</span>
+              <span class="text-slate-500" data-timer-status="">Not started</span>
+            </div>
+          </div>
+        </article><article class="timeline-item pb-4 pl-6" data-timer-state="waiting">
+          <span class="timeline-dot"></span>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 shadow-sm transition-colors">
+            <div class="flex items-start justify-between gap-3">
+              <p class="text-sm font-bold leading-snug text-slate-900" data-timer-section-title="">Publish The App</p>
+              <output class="timer-time shrink-0 rounded-lg bg-white px-2 py-1 text-right font-mono text-sm font-bold text-slate-900 ring-1 ring-slate-200" data-timer-time="" aria-live="polite">03:00</output>
+            </div>
+            <div class="mt-2 flex items-center justify-between gap-3 text-xs font-semibold">
+              <span class="text-slate-400" data-timer-length="">3 minutes</span>
+              <span class="text-slate-500" data-timer-status="">Not started</span>
+            </div>
+          </div>
+        </article></div>
+      <button onclick="saveAsPdf()" class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 active:scale-[0.98]">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+        Save PDF
+      </button>
+    </div>
+  </aside>
+  </div>
+  
+  <footer class="mt-8 text-center text-slate-400 text-xs pb-8 no-print">
+    <p>Session 2 Worksheet Outline</p>
+  </footer>
+
+  <!-- Scripts preserve worksheet inputs and run the session timeline. -->
+  <script>
+    (() => {
+      const storagePrefix = "misy350-session2-ui-guide:";
+      const fields = document.querySelectorAll("[data-session-key]");
+      const timerSections = document.querySelectorAll("[data-timer-section]");
+      const timelineList = document.querySelector("[data-session-timeline-list]");
+      const timelineStatusElement = document.querySelector("[data-timeline-status]");
+      const startSessionButton = document.querySelector("[data-start-session]");
+      const currentDateElement = document.querySelector("[data-current-date]");
+      const lastUpdatedElement = document.querySelector("[data-last-updated]");
+      const pdfDownloadElement = document.querySelector("[data-pdf-download-time]");
+      const pdfDownloadStorageKey = `${storagePrefix}pdf-download-time`;
+      const dateFormatter = new Intl.DateTimeFormat(undefined, {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+      const dateTimeFormatter = new Intl.DateTimeFormat(undefined, {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+      });
+
+      const formatDate = (date) => dateFormatter.format(date);
+      const formatDateTime = (date) => dateTimeFormatter.format(date);
+
+      const setText = (element, value) => {
+        if (element) {
+          element.textContent = value;
+        }
+      };
+
+      const getSavedPdfDownloadTime = () => {
+        try {
+          return sessionStorage.getItem(pdfDownloadStorageKey);
+        } catch (error) {
+          return null;
+        }
+      };
+
+      const savePdfDownloadTime = (value) => {
+        try {
+          sessionStorage.setItem(pdfDownloadStorageKey, value);
+        } catch (error) {
+          // Ignore storage errors so printing still works.
+        }
+      };
+
+      const updatePdfDownloadTime = () => {
+        const timestamp = formatDateTime(new Date());
+        setText(pdfDownloadElement, timestamp);
+        savePdfDownloadTime(timestamp);
+      };
+
+      const updateDocumentDates = () => {
+        const lastModifiedDate = new Date(document.lastModified);
+        setText(currentDateElement, formatDate(new Date()));
+        setText(
+          lastUpdatedElement,
+          Number.isNaN(lastModifiedDate.getTime()) ? "Not available" : formatDateTime(lastModifiedDate)
+        );
+        setText(pdfDownloadElement, getSavedPdfDownloadTime() || "Set when PDF is saved");
+      };
+
+      const preparePdfMetadata = () => {
+        updateDocumentDates();
+        updatePdfDownloadTime();
+      };
+
+      const formatTimerSeconds = (totalSeconds) => {
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+      };
+
+      const timers = [];
+      const timelineStartedAtStorageKey = `${storagePrefix}timeline-started-at`;
+
+      const getTimerMinutes = (section) => {
+        const minutes = Number.parseInt(section.dataset.defaultMinutes, 10);
+        return Number.isFinite(minutes) && minutes > 0 ? minutes : 10;
+      };
+
+      const getSavedTimelineStartedAt = () => {
+        try {
+          const startedAt = Number.parseInt(sessionStorage.getItem(timelineStartedAtStorageKey), 10);
+          return Number.isFinite(startedAt) && startedAt > 0 ? startedAt : null;
+        } catch (error) {
+          return null;
+        }
+      };
+
+      const saveTimelineStartedAt = (startedAt) => {
+        try {
+          sessionStorage.setItem(timelineStartedAtStorageKey, String(startedAt));
+        } catch (error) {
+          // Ignore storage errors so the visible timer still works.
+        }
+      };
+
+      const updateTimelineSummary = () => {
+        const runningTimer = timers.find((item) => item.state === "running");
+        const allComplete = timers.length > 0 && timers.every((item) => item.state === "complete");
+
+        if (startSessionButton) {
+          startSessionButton.textContent = allComplete ? "Done" : runningTimer ? "Running" : "Start";
+          startSessionButton.disabled = timers.length === 0 || Boolean(runningTimer) || allComplete;
+        }
+
+        if (allComplete) {
+          setText(timelineStatusElement, "Session complete");
+        } else if (runningTimer) {
+          setText(timelineStatusElement, `${runningTimer.title} running`);
+        } else {
+          setText(timelineStatusElement, "Ready to start");
+        }
+      };
+
+      const createSectionTimer = (section, index) => {
+        const minutes = getTimerMinutes(section);
+        const title = section.dataset.timerTitle || section.querySelector("h2")?.textContent || "Section";
+
+        const timelineItem = document.createElement("article");
+        timelineItem.className = "timeline-item pb-4 pl-6";
+        timelineItem.dataset.timerState = index === 0 ? "ready" : "waiting";
+        timelineItem.innerHTML = `
+          <span class="timeline-dot"></span>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 shadow-sm transition-colors">
+            <div class="flex items-start justify-between gap-3">
+              <p class="text-sm font-bold leading-snug text-slate-900" data-timer-section-title></p>
+              <output class="timer-time shrink-0 rounded-lg bg-white px-2 py-1 text-right font-mono text-sm font-bold text-slate-900 ring-1 ring-slate-200" data-timer-time aria-live="polite">00:00</output>
+            </div>
+            <div class="mt-2 flex items-center justify-between gap-3 text-xs font-semibold">
+              <span class="text-slate-400" data-timer-length></span>
+              <span class="text-slate-500" data-timer-status>Not started</span>
+            </div>
+          </div>
+        `;
+
+        if (timelineList) {
+          timelineList.appendChild(timelineItem);
+        }
+
+        const timer = {
+          index,
+          title,
+          durationSeconds: minutes * 60,
+          remainingSeconds: minutes * 60,
+          intervalId: null,
+          lastTick: 0,
+          isRunning: false,
+          state: index === 0 ? "ready" : "waiting",
+          timelineItem,
+          titleElement: timelineItem.querySelector("[data-timer-section-title]"),
+          lengthElement: timelineItem.querySelector("[data-timer-length]"),
+          timeElement: timelineItem.querySelector("[data-timer-time]"),
+          statusElement: timelineItem.querySelector("[data-timer-status]"),
+        };
+
+        const renderTimer = () => {
+          timer.timeElement.textContent = formatTimerSeconds(timer.remainingSeconds);
+          timer.timelineItem.dataset.timerState = timer.state;
+
+          if (timer.state === "running") {
+            timer.statusElement.textContent = "Timer";
+            timer.timelineItem.querySelector("div").className = "rounded-xl border border-indigo-200 bg-indigo-50 p-3 shadow-sm transition-colors";
+          } else if (timer.state === "complete") {
+            timer.statusElement.textContent = "Ended";
+            timer.timelineItem.querySelector("div").className = "rounded-xl border border-emerald-200 bg-emerald-50 p-3 shadow-sm transition-colors";
+          } else {
+            timer.statusElement.textContent = "Not started";
+            timer.timelineItem.querySelector("div").className = "rounded-xl border border-slate-200 bg-slate-50 p-3 shadow-sm transition-colors";
+          }
+
+          updateTimelineSummary();
+        };
+
+        const stopTimer = () => {
+          window.clearInterval(timer.intervalId);
+          timer.intervalId = null;
+          timer.isRunning = false;
+        };
+
+        const startNextTimer = () => {
+          const nextTimer = timers[timer.index + 1];
+
+          if (nextTimer) {
+            nextTimer.start();
+          }
+        };
+
+        const tickTimer = () => {
+          const now = Date.now();
+          const elapsedSeconds = Math.floor((now - timer.lastTick) / 1000);
+
+          if (elapsedSeconds < 1) {
+            return;
+          }
+
+          timer.lastTick += elapsedSeconds * 1000;
+          timer.remainingSeconds = Math.max(0, timer.remainingSeconds - elapsedSeconds);
+
+          if (timer.remainingSeconds === 0) {
+            stopTimer();
+            timer.state = "complete";
+            renderTimer();
+            startNextTimer();
+            return;
+          }
+
+          renderTimer();
+        };
+
+        const startTimer = () => {
+          if (timer.isRunning || timer.state === "complete") {
+            return;
+          }
+
+          if (timer.index === 0 && !getSavedTimelineStartedAt()) {
+            saveTimelineStartedAt(Date.now());
+          }
+
+          if (startSessionButton) {
+            startSessionButton.disabled = true;
+          }
+
+          timer.state = "running";
+          timer.isRunning = true;
+          timer.lastTick = Date.now();
+          timer.intervalId = window.setInterval(tickTimer, 250);
+          renderTimer();
+        };
+
+        timer.titleElement.textContent = title;
+        timer.lengthElement.textContent = `${minutes} minute${minutes === 1 ? "" : "s"}`;
+        timer.start = startTimer;
+        timer.render = renderTimer;
+        renderTimer();
+
+        timers.push(timer);
+      };
+
+      const restoreTimelineFromStorage = () => {
+        const startedAt = getSavedTimelineStartedAt();
+
+        if (!startedAt) {
+          updateTimelineSummary();
+          return;
+        }
+
+        let elapsedSeconds = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+        let activeTimer = null;
+
+        timers.forEach((timer) => {
+          if (elapsedSeconds >= timer.durationSeconds) {
+            timer.remainingSeconds = 0;
+            timer.state = "complete";
+            timer.isRunning = false;
+            elapsedSeconds -= timer.durationSeconds;
+          } else if (!activeTimer) {
+            timer.remainingSeconds = Math.max(0, timer.durationSeconds - elapsedSeconds);
+            timer.state = timer.remainingSeconds === 0 ? "complete" : "running";
+            timer.isRunning = false;
+            activeTimer = timer.state === "running" ? timer : null;
+            elapsedSeconds = 0;
+          } else {
+            timer.remainingSeconds = timer.durationSeconds;
+            timer.state = "waiting";
+            timer.isRunning = false;
+          }
+
+          timer.render();
+        });
+
+        if (activeTimer) {
+          activeTimer.start();
+        } else {
+          updateTimelineSummary();
+        }
+      };
+
+      fields.forEach((field) => {
+        const storageKey = `${storagePrefix}${field.dataset.sessionKey}`;
+
+        try {
+          const savedValue = sessionStorage.getItem(storageKey);
+          if (savedValue !== null) {
+            field.value = savedValue;
+          }
+        } catch (error) {
+          return;
+        }
+
+        field.addEventListener("input", () => {
+          try {
+            sessionStorage.setItem(storageKey, field.value);
+          } catch (error) {
+            // Ignore storage errors so the worksheet remains usable.
+          }
+        });
+      });
+
+      timerSections.forEach(createSectionTimer);
+
+      if (startSessionButton) {
+        startSessionButton.disabled = timers.length === 0;
+        startSessionButton.addEventListener("click", () => {
+          if (timers[0]) {
+            timers[0].start();
+          }
+        });
+      }
+
+      restoreTimelineFromStorage();
+      updateDocumentDates();
+
+      window.addEventListener("beforeprint", preparePdfMetadata);
+      window.saveAsPdf = () => {
+        preparePdfMetadata();
+        window.print();
+      };
+    })();
+  </script>
+
+
+</body></html>
